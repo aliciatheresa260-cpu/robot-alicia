@@ -14,5 +14,10 @@ class TestPID(unittest.TestCase):
         self.assertEqual(PID(kp=100).update(10, 0), 100)
         self.assertEqual(PID(kp=100).update(-10, 0), -100)
 
+    def test_anti_windup(self):
+        pid = PID(kp=0, ki=1, dt=0.1, limit=5)
+        pid.update(100, 0)
+        self.assertEqual(pid.integral, 0)
+
 if __name__ == "__main__":
     unittest.main()
